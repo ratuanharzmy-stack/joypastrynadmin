@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crumb &amp; Joy Pastry — Pesan Pastry Manis &amp; Fun</title>
+  <title>Crumb &amp; Joy Pastry - Pesan Pastry Manis &amp; Fun</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
@@ -230,8 +230,8 @@
       <div class="promo-card">
         <h2>🍬 Paket &amp; Catatan Seru Hari Ini</h2>
         <ul class="promo-list">
-          <li><span><strong>Box Isi 3 Pastry</strong> — Bebas mix + request kartu ucapan</span><span>Hemat</span></li>
-          <li><span><strong>Request Khusus</strong> — Kurangi gula / ekstra glaze / pisah saus</span><span>Gratis</span></li>
+          <li><span><strong>Box Isi 3 Pastry</strong> (Bebas mix + request kartu ucapan) </span><span>Hemat</span></li>
+          <li><span><strong>Request Khusus</strong> (Kurangi gula / ekstra glaze / pisah saus)  </span><span>Gratis</span></li>
         </ul>
       </div>
     </section>
@@ -337,9 +337,8 @@
   <script type="module">
     import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-    // GANTI DUA NILAI DI BAWAH INI DENGAN PROJECT URL & ANON/PUBLISHABLE KEY SUPABASE KAMU
     const SUPABASE_URL = "https://elfauvgzhtqgeedzzvla.supabase.co";
-    const SUPABASE_ANON_KEY = "TEMPEL_ANON_OR_PUBLISHABLE_KEY_KAMU_DI_SINI";
+    const SUPABASE_ANON_KEY = "sb_publishable_eni89bKAHXco9xqk4UN3Nw_Nm08V4pR";
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -710,7 +709,6 @@
       `).join("");
     }
 
-    // Ekspos fungsi ke global agar bisa dipanggil dari atribut onclick/onchange HTML
     Object.assign(window, {
       addToCart,
       updateQty,
