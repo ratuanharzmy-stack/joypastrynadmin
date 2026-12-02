@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crumb &amp; Joy Pastry — Pesan Pastry Manis &amp; Fun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fff9f0;
+      --bg-pink: #ffeef5;
+      --bg-mint: #e8fbf5;
+      --surface: #ffffff;
+      --ink: #251929;
+      --muted: #67586c;
+      --strawberry: #ff4f8b;
+      --strawberry-dark: #db316c;
+      --caramel: #ff8c24;
+      --caramel-dark: #df6d08;
+      --matcha: #18a979;
+      --berry: #6d3df5;
+      --lemon: #ffd43b;
+      --border: #f0dff0;
+      --shadow: 0 12px 28px rgba(109, 61, 245, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Fredoka", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, var(--bg-pink) 0%, transparent 40%),
+        radial-gradient(circle at 88% 15%, var(--bg-mint) 0%, transparent 42%),
+        var(--bg-cream);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 96px;
+    }
+
+    h1, h2, h3, .brand, .btn, .pastry-title, .pastry-price, .order-id {
+      font-family: "Fredoka", "Nunito", system-ui, sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    .pastry-desc, .ticket-meta, .form-group input, .form-group select, .form-group textarea {
+      font-family: "Nunito", system-ui, sans-serif;
+    }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 3px solid transparent;
+      border-image: linear-gradient(90deg, var(--strawberry), var(--caramel), var(--lemon), var(--matcha), var(--berry)) 1;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 14px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 1.25rem; }
+    .brand-badge {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--strawberry), var(--caramel));
+      color: #fff; display: grid; place-items: center; font-size: 1.2rem;
+      box-shadow: 0 6px 14px rgba(255, 79, 139, 0.28);
+    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 16px; border-radius: 14px; border: none; font-weight: 700; font-size: 0.92rem;
+      cursor: pointer; text-decoration: none; transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, var(--strawberry), var(--caramel)); color: #fff; box-shadow: 0 8px 18px rgba(255, 79, 139, 0.25); }
+    .btn-berry { background: linear-gradient(135deg, var(--berry), #935dff); color: #fff; box-shadow: 0 8px 18px rgba(109, 61, 245, 0.22); }
+    .btn-mint { background: linear-gradient(135deg, var(--matcha), #128a62); color: #fff; }
+    .btn-outline { background: #fff; color: var(--berry); border: 2px solid var(--berry); }
+    .btn-danger { background: #fff0f5; color: var(--strawberry-dark); border: 1.5px solid #ffc2d7; }
+    .btn-sm { padding: 7px 12px; font-size: 0.84rem; border-radius: 10px; }
+
+    /* Hero */
+    .hero { padding: 36px 0 24px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: center; }
+    .hero-tag {
+      display: inline-block; background: #fff0b8; color: #7c5300; font-weight: 700; font-size: 0.82rem;
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 12px; border: 1.5px solid #ffd43b;
+    }
+    h1 { font-size: 2.35rem; font-weight: 700; line-height: 1.15; margin-bottom: 12px; }
+    h1 span { background: linear-gradient(90deg, var(--strawberry), var(--caramel), var(--berry)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--muted); font-size: 1rem; margin-bottom: 18px; }
+    .hero-stats { display: flex; gap: 12px; flex-wrap: wrap; }
+    .stat-pill { background: #fff; border: 2px solid var(--border); border-radius: 14px; padding: 10px 14px; font-size: 0.86rem; box-shadow: var(--shadow); }
+    .stat-pill strong { display: block; color: var(--berry); font-size: 1.05rem; font-weight: 700; }
+    .promo-card { background: linear-gradient(145deg, #fff, #fff4fa); border: 2.5px solid var(--strawberry); border-radius: 22px; padding: 20px; box-shadow: var(--shadow); }
+    .promo-card h2 { font-size: 1.2rem; font-weight: 700; color: var(--strawberry-dark); margin-bottom: 10px; }
+    .promo-list { list-style: none; display: grid; gap: 9px; font-size: 0.92rem; }
+    .promo-list li { background: #fff; padding: 9px 12px; border-radius: 12px; border: 1px solid #ffd8e8; display: flex; justify-content: space-between; gap: 8px; }
+
+    /* Toolbar */
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin: 14px 0 22px; }
+    .categories { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cat-btn { padding: 8px 15px; border-radius: 999px; border: 2px solid var(--border); background: #fff; color: var(--ink); font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: all 0.15s ease; }
+    .cat-btn.active { background: linear-gradient(135deg, var(--berry), var(--strawberry)); border-color: transparent; color: #fff; box-shadow: 0 6px 14px rgba(109, 61, 245, 0.22); }
+    .search-box { padding: 9px 14px; border-radius: 14px; border: 2px solid var(--border); background: #fff; font-size: 0.9rem; min-width: 230px; color: var(--ink); }
+    .search-box:focus { outline: none; border-color: var(--strawberry); }
+
+    /* Menu Grid */
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .pastry-card { background: var(--surface); border: 2px solid var(--border); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .pastry-card:hover { transform: translateY(-5px); box-shadow: 0 18px 34px rgba(109, 61, 245, 0.14); }
+    .pastry-banner { height: 180px; position: relative; background: #fff2f7; }
+    .pastry-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pastry-tag {
+      position: absolute; top: 12px; left: 12px;
+      background: rgba(255, 255, 255, 0.94); color: var(--berry);
+      font-weight: 700; font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
+    }
+    .pastry-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .pastry-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .pastry-title { font-size: 1.12rem; font-weight: 700; }
+    .pastry-price { font-weight: 700; color: var(--strawberry-dark); background: #ffeaf2; padding: 4px 10px; border-radius: 10px; font-size: 0.92rem; white-space: nowrap; }
+    .pastry-desc { color: var(--muted); font-size: 0.88rem; flex: 1; }
+    .quick-req { display: flex; gap: 6px; flex-wrap: wrap; }
+    .req-chip { font-size: 0.76rem; font-weight: 700; padding: 3px 8px; border-radius: 8px; background: #f6f2fc; color: var(--berry); border: 1px solid #e2d5fa; }
+
+    /* Queue & Admin Section */
+    .queue-section { margin-top: 42px; background: #fff; border: 2.5px solid var(--border); border-radius: 24px; padding: 24px; box-shadow: var(--shadow); }
+    .queue-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .admin-summary {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      background: #faf6ff; border: 1.5px solid #e7daf9; border-radius: 18px;
+      padding: 14px; margin-bottom: 18px;
+    }
+    .admin-stat { background: #fff; border-radius: 12px; padding: 10px 14px; border: 1px solid #efe7fa; }
+    .admin-stat span { display: block; font-size: 0.78rem; color: var(--muted); }
+    .admin-stat strong { font-size: 1.1rem; color: var(--berry); }
+
+    .queue-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .order-ticket { border: 2px solid #ece3f7; background: #fcfaff; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .ticket-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .order-id { font-weight: 700; color: var(--berry); font-size: 1rem; }
+    .status-pill { font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #fff0b8; color: #7c5300; }
+    .status-pill.diproses { background: #e6deff; color: #4721b8; }
+    .status-pill.siap { background: #ccf7e7; color: #0b6e4d; }
+    .status-pill.selesai { background: #e8ecef; color: #36414a; }
+    .ticket-items { font-size: 0.88rem; color: var(--ink); background: #fff; padding: 10px 12px; border-radius: 12px; border: 1px solid #efe7fa; }
+    .ticket-meta { font-size: 0.82rem; color: var(--muted); }
+    .admin-controls {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding-top: 8px; border-top: 1px dashed #e5d8f6;
+    }
+    .status-select {
+      padding: 6px 10px; border-radius: 10px; border: 1.5px solid var(--berry);
+      background: #fff; color: var(--ink); font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    }
+
+    /* Floating Cart Bar */
+    .floating-cart {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 32px); max-width: 780px;
+      background: linear-gradient(135deg, var(--berry), var(--strawberry));
+      color: #fff; padding: 14px 20px; border-radius: 20px;
+      box-shadow: 0 16px 34px rgba(56, 22, 107, 0.35);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; z-index: 35;
+    }
+    .cart-summary-text strong { display: block; font-size: 1.02rem; font-weight: 700; }
+    .cart-summary-text span { font-size: 0.84rem; opacity: 0.92; }
+
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(29, 17, 36, 0.58); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 50; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: #fff; border-radius: 24px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; padding: 22px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .close-btn { width: 34px; height: 34px; border-radius: 999px; border: none; background: #ffe7f0; color: var(--strawberry-dark); font-weight: 900; cursor: pointer; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 5px; color: var(--ink); }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--border); font-size: 0.9rem; color: var(--ink); background: #fff; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--berry); }
+    .cart-item-row { background: #fdf8ff; border: 1.5px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+    .cart-item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 6px; }
+    .qty-controls { display: inline-flex; align-items: center; gap: 8px; }
+    .qty-btn { width: 26px; height: 26px; border-radius: 8px; border: 1.5px solid var(--berry); background: #fff; color: var(--berry); font-weight: 900; cursor: pointer; }
+    .toast { position: fixed; top: 76px; right: 20px; background: var(--ink); color: #fff; padding: 12px 16px; border-radius: 14px; font-weight: 700; font-size: 0.88rem; z-index: 60; display: none; box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2); }
+    .toast.show { display: block; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .queue-list, .admin-summary { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) { .menu-grid { grid-template-columns: 1fr; } h1 { font-size: 1.85rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-badge">🥐</span>
+        <span>Crumb &amp; Joy Pastry</span>
+      </a>
+      <div class="nav-actions">
+        <a href="#menu" class="btn btn-outline btn-sm">Menu Pastry</a>
+        <a href="#antrean" class="btn btn-berry btn-sm">Pesanan (<span id="navQueueCount">0</span>)</a>
+        <button type="button" class="btn btn-outline btn-sm" id="adminToggleBtn" onclick="toggleAdminMode()">
+          🔒 Mode Admin
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openCartModal()">
+          Keranjang (<span id="navCartCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="toast" id="toastBox"></div>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="hero-tag">✨ FRESH OUT OF THE OVEN • PEMBELI &amp; ADMIN</span>
+        <h1>Pastry Manis, Renyah &amp; <span>Penuh Warna</span> Langsung Masuk Sistem.</h1>
+        <p>Pilih 6 varian pastry favoritmu, tambahkan request, isi data, dan pesanan langsung tercatat di antrean untuk diproses admin.</p>
+        <div class="hero-stats">
+          <div class="stat-pill"><strong>6 Menu Pilihan</strong><span>Dipanggang tiap batch</span></div>
+          <div class="stat-pill"><strong>Custom Request</strong><span>Bisa tulis catatan rasa</span></div>
+          <div class="stat-pill"><strong>Admin Panel</strong><span>Kelola status pesanan</span></div>
+        </div>
+      </div>
+      <div class="promo-card">
+        <h2>🍬 Paket &amp; Catatan Seru Hari Ini</h2>
+        <ul class="promo-list">
+          <li><span><strong>Box Isi 3 Pastry</strong> (Bebas mix + request kartu ucapan) </span><span>Hemat</span></li>
+          <li><span><strong>Request Khusus</strong> (Kurangi gula / ekstra glaze / pisah saus) </span><span>Gratis</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="toolbar">
+        <div class="categories" role="group" aria-label="Kategori Pastry">
+          <button type="button" class="cat-btn active" data-cat="all">Semua (6)</button>
+          <button type="button" class="cat-btn" data-cat="croissant">Croissant &amp; Danish</button>
+          <button type="button" class="cat-btn" data-cat="glazed">Glazed &amp; Cream</button>
+        </div>
+        <input type="search" id="searchInput" class="search-box" placeholder="Cari rasa pastry (misal: matcha)..." aria-label="Cari pastry" />
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <section id="antrean" class="queue-section">
+      <div class="queue-head">
+        <div>
+          <h2 id="queueHeading">📋 Status Pesanan Masuk</h2>
+          <p style="color: var(--muted); font-size: 0.9rem;" id="queueSubtext">
+            Pesanan yang kamu buat otomatis tampil di sini. Aktifkan Mode Admin untuk ubah status &amp; rekap pesanan.
+          </p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;" id="adminToolbar"></div>
+      </div>
+
+      <div id="adminDashboardBox" style="display:none;">
+        <div class="admin-summary">
+          <div class="admin-stat">
+            <span>Total Pesanan Masuk</span>
+            <strong id="statTotalOrders">0</strong>
+          </div>
+          <div class="admin-stat">
+            <span>Pesanan Aktif (Belum Selesai)</span>
+            <strong id="statActiveOrders">0</strong>
+          </div>
+          <div class="admin-stat">
+            <span>Total Nilai Pesanan</span>
+            <strong id="statTotalRevenue">Rp 0</strong>
+          </div>
+        </div>
+
+        <div class="categories" style="margin-bottom:16px;" role="group" aria-label="Filter Status Admin">
+          <button type="button" class="cat-btn active" data-status-filter="all" onclick="setStatusFilter('all', this)">Semua</button>
+          <button type="button" class="cat-btn" data-status-filter="Baru Masuk" onclick="setStatusFilter('Baru Masuk', this)">Baru Masuk</button>
+          <button type="button" class="cat-btn" data-status-filter="Diproses" onclick="setStatusFilter('Diproses', this)">Diproses</button>
+          <button type="button" class="cat-btn" data-status-filter="Siap" onclick="setStatusFilter('Siap', this)">Siap</button>
+          <button type="button" class="cat-btn" data-status-filter="Selesai" onclick="setStatusFilter('Selesai', this)">Selesai</button>
+        </div>
+      </div>
+
+      <div class="queue-list" id="queueList"></div>
+    </section>
+  </main>
+
+  <div class="floating-cart">
+    <div class="cart-summary-text">
+      <strong id="floatingCount">0 item di keranjang</strong>
+      <span id="floatingTotal">Total: Rp 0 • Klik untuk atur request &amp; checkout</span>
+    </div>
+    <button type="button" class="btn btn-mint" onclick="openCartModal()">Lihat Keranjang &amp; Pesan</button>
+  </div>
+
+  <!-- Modal Keranjang & Checkout -->
+  <div class="modal-backdrop" id="cartModal" onclick="handleBackdropClick(event, 'cartModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🛒 Keranjang, Request &amp; Data Pemesan</h3>
+        <button type="button" class="close-btn" onclick="closeModal('cartModal')">✕</button>
+      </div>
+      <div id="cartItemsContainer"></div>
+      <form id="checkoutForm" onsubmit="submitOrder(event)">
+        <div class="form-group"><label for="customerName">Nama Lengkap Pemesan *</label><input type="text" id="customerName" required placeholder="Contoh: Ratu / Kakak Manis" /></div>
+        <div class="form-group"><label for="customerPhone">No. HP Aktif (untuk info kurir/pickup) *</label><input type="tel" id="customerPhone" required placeholder="Contoh: 081234567890" /></div>
+        <div class="form-group"><label for="orderType">Metode Pengambilan *</label><select id="orderType" onchange="toggleAddressField()"><option value="Delivery">Delivery ke Alamat</option><option value="Ambil di Toko (Pickup)">Ambil Sendiri di Toko (Pickup)</option></select></div>
+        <div class="form-group" id="addressGroup"><label for="customerAddress">Alamat Lengkap &amp; Patokan *</label><textarea id="customerAddress" rows="2" required placeholder="Contoh: Jl. Cipamokolan No. 9..."></textarea></div>
+        <div class="form-group"><label for="paymentMethod">Metode Pembayaran *</label><select id="paymentMethod"><option value="QRIS / E-Wallet">QRIS / E-Wallet</option><option value="Transfer Bank">Transfer Bank</option><option value="Bayar di Tempat (COD)">Bayar di Tempat (COD)</option></select></div>
+        <div class="form-group"><label for="globalNote">Catatan Tambahan untuk Dapur (Opsional)</label><textarea id="globalNote" rows="2" placeholder="Contoh: Jangan terlalu manis..."></textarea></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin: 14px 0; font-weight:700; font-size:1.08rem;"><span>Total Bayar:</span><span id="modalTotalPrice" style="color:var(--strawberry-dark);">Rp 0</span></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Kirim Pesanan Otomatis ke Sistem</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Login PIN Admin -->
+  <div class="modal-backdrop" id="adminPinModal" onclick="handleBackdropClick(event, 'adminPinModal')">
+    <div class="modal-card" style="max-width:400px;">
+      <div class="modal-header">
+        <h3>🔐 Masuk Panel Admin</h3>
+        <button type="button" class="close-btn" onclick="closeModal('adminPinModal')">✕</button>
+      </div>
+      <form onsubmit="verifyAdminPin(event)">
+        <div class="form-group">
+          <label for="adminPinInput">Masukkan PIN Admin (Default: 1234)</label>
+          <input type="password" id="adminPinInput" required placeholder="••••" autocomplete="off" />
+        </div>
+        <button type="submit" class="btn btn-berry" style="width:100%;">Masuk Admin</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PIN = "1234";
+    const STATUS_OPTIONS = ["Baru Masuk", "Diproses", "Siap", "Selesai"];
+
+    const MENU_DATA = [
+      { id: "p1", name: "Strawberry Cloud Croissant", category: "croissant", price: 24000, image: "images/p1.jpg", tag: "Best Seller", desc: "Croissant mentega renyah isi krim stroberi lembut.", presets: ["Ekstra stroberi", "Less sugar"] },
+      { id: "p2", name: "Salted Caramel Roll", category: "croissant", price: 22000, image: "images/p2.jpg", tag: "Sweet & Savory", desc: "Pastry gulung empuk siraman karamel garam laut.", presets: ["Ekstra saus", "Warm serving"] },
+      { id: "p3", name: "Matcha Pistachio Danish", category: "glazed", price: 26000, image: "images/p3.jpg", tag: "Matcha Lover", desc: "Danish renyah glaze matcha & pistachio panggang.", presets: ["Ekstra matcha", "Less sweet"] },
+      { id: "p4", name: "Blueberry Cream Puff", category: "glazed", price: 23000, image: "images/p4.jpg", tag: "Color Pop", desc: "Puff ringan vla vanila-blueberry segar.", presets: ["Ekstra vla", "Dingin / Chilled"] },
+      { id: "p5", name: "Sunny Lemon Tartlet", category: "glazed", price: 21000, image: "images/p5.jpg", tag: "Fresh & Zesty", desc: "Tartlet renyah berisi lemon curd segar & meringue.", presets: ["Lebih asam", "Ekstra meringue"] },
+      { id: "p6", name: "Choco Confetti Choux", category: "croissant", price: 22000, image: "images/p6.jpg", tag: "Fun Topping", desc: "Choux lembut berisi cokelat susu sprinkle warna-warni.", presets: ["Ekstra cokelat", "Banyak sprinkle"] }
+    ];
+
+    const STORAGE_ORDERS_KEY = "crumb_joy_orders_v1";
+    let activeCategory = "all";
+    let searchQuery = "";
+    let cart = [];
+    let orders = loadOrders();
+    let isAdminLoggedIn = false;
+    let statusFilter = "all";
+
+    function formatRupiah(num) { return "Rp " + Number(num).toLocaleString("id-ID"); }
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => box.classList.remove("show"), 2600);
+    }
+    function loadOrders() {
+      try { const raw = localStorage.getItem(STORAGE_ORDERS_KEY); if (raw) return JSON.parse(raw); } catch (e) {}
+      return [];
+    }
+    function saveOrders() {
+      try { localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(orders)); } catch (e) {}
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById("menuGrid");
+      const filtered = MENU_DATA.filter((item) => {
+        const matchCat = activeCategory === "all" || item.category === activeCategory;
+        const matchSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) || item.desc.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchCat && matchSearch;
+      });
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--muted); padding:24px;">Pastry tidak ditemukan.</p>`;
+        return;
+      }
+      grid.innerHTML = filtered.map((item) => `
+        <article class="pastry-card">
+          <div class="pastry-banner">
+            <img src="${item.image}" alt="${item.name}" loading="lazy">
+            <span class="pastry-tag">${item.tag}</span>
+          </div>
+          <div class="pastry-body">
+            <div class="pastry-top">
+              <h3 class="pastry-title">${item.name}</h3>
+              <span class="pastry-price">${formatRupiah(item.price)}</span>
+            </div>
+            <p class="pastry-desc">${item.desc}</p>
+            <div class="quick-req">${item.presets.map((p) => `<span class="req-chip">${p}</span>`).join("")}</div>
+            <button type="button" class="btn btn-primary" style="width:100%; margin-top:4px;" onclick="addToCart('${item.id}')">+ Tambah ke Keranjang</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const menuItem = MENU_DATA.find((m) => m.id === id);
+      if (!menuItem) return;
+      const existing = cart.find((c) => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: menuItem.id, name: menuItem.name, price: menuItem.price, qty: 1, request: "", presets: menuItem.presets });
+      updateCartUI();
+      showToast(`${menuItem.name} ditambahkan!`);
+    }
+
+    function updateQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      updateCartUI();
+      renderCartModal();
+    }
+
+    function updateItemRequest(index, val) { if (cart[index]) cart[index].request = val; }
+    function applyPreset(index, presetText) {
+      if (!cart[index]) return;
+      const current = cart[index].request.trim();
+      if (!current) cart[index].request = presetText;
+      else if (!current.toLowerCase().includes(presetText.toLowerCase())) cart[index].request = `${current}, ${presetText}`;
+      renderCartModal();
+    }
+
+    function getCartTotal() { return cart.reduce((sum, item) => sum + item.price * item.qty, 0); }
+    function getCartQty() { return cart.reduce((sum, item) => sum + item.qty, 0); }
+
+    function updateCartUI() {
+      const totalQty = getCartQty();
+      const totalPrice = getCartTotal();
+      document.getElementById("navCartCount").textContent = totalQty;
+      document.getElementById("floatingCount").textContent = `${totalQty} item di keranjang`;
+      document.getElementById("floatingTotal").textContent = `Total: ${formatRupiah(totalPrice)} • Request & checkout`;
+      document.getElementById("modalTotalPrice").textContent = formatRupiah(totalPrice);
+    }
+
+    function renderCartModal() {
+      const container = document.getElementById("cartItemsContainer");
+      document.getElementById("modalTotalPrice").textContent = formatRupiah(getCartTotal());
+      if (cart.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:var(--muted); padding:16px; background:#faf6ff; border-radius:14px;">Keranjang kosong.</p>`;
+        return;
+      }
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item-row">
+          <div class="cart-item-top">
+            <span>${item.name} (${formatRupiah(item.price * item.qty)})</span>
+            <div class="qty-controls"><button type="button" class="qty-btn" onclick="updateQty(${idx}, -1)">-</button><span>${item.qty}</span><button type="button" class="qty-btn" onclick="updateQty(${idx}, 1)">+</button></div>
+          </div>
+          <div class="quick-req" style="margin-bottom:8px;">${item.presets.map((preset) => `<button type="button" class="req-chip" style="cursor:pointer;" onclick="applyPreset(${idx}, '${preset.replace(/'/g, "\\'")}')">+ ${preset}</button>`).join("")}</div>
+          <input type="text" value="${item.request.replace(/"/g, "&quot;")}" placeholder="Request khusus (misal: pisah saus)..." oninput="updateItemRequest(${idx}, this.value)" style="width:100%; padding:8px 10px; border-radius:10px; border:1.5px solid var(--border); font-size:0.84rem;" />
+        </div>
+      `).join("");
+    }
+
+    function openCartModal() { renderCartModal(); toggleAddressField(); document.getElementById("cartModal").classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function handleBackdropClick(e, id) { if (e.target.id === id) closeModal(id); }
+
+    function toggleAddressField() {
+      const type = document.getElementById("orderType").value;
+      const addrGroup = document.getElementById("addressGroup");
+      const addrInput = document.getElementById("customerAddress");
+      if (type === "Ambil di Toko (Pickup)") { addrGroup.style.display = "none"; addrInput.required = false; }
+      else { addrGroup.style.display = "block"; addrInput.required = true; }
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      if (cart.length === 0) { showToast("Keranjang masih kosong!"); return; }
+      const customer = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const orderType = document.getElementById("orderType").value;
+      const address = document.getElementById("customerAddress").value.trim();
+      const payment = document.getElementById("paymentMethod").value;
+      const globalNote = document.getElementById("globalNote").value.trim();
+      const now = new Date();
+      const timeLabel = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) + " WIB";
+      const randomCode = "CJ-" + Math.floor(1020 + Math.random() * 8970);
+
+      const newOrder = {
+        id: randomCode,
+        time: timeLabel,
+        status: "Baru Masuk",
+        customer,
+        phone,
+        orderType,
+        address: orderType === "Delivery" ? address : "Pickup di Outlet",
+        payment,
+        globalNote,
+        items: cart.map((c) => ({ name: c.name, qty: c.qty, price: c.price, request: c.request.trim() })),
+        total: getCartTotal()
+      };
+
+      orders.unshift(newOrder);
+      saveOrders();
+      renderOrders();
+      cart = [];
+      updateCartUI();
+      document.getElementById("checkoutForm").reset();
+      closeModal("cartModal");
+      showToast(`Pesanan ${randomCode} masuk ke sistem!`);
+      document.getElementById("antrean").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function toggleAdminMode() {
+      if (isAdminLoggedIn) {
+        isAdminLoggedIn = false;
+        statusFilter = "all";
+        updateAdminUI();
+        renderOrders();
+        showToast("Keluar dari Mode Admin.");
+        return;
+      }
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminPinModal").classList.add("open");
+      setTimeout(() => document.getElementById("adminPinInput").focus(), 60);
+    }
+
+    function verifyAdminPin(e) {
+      e.preventDefault();
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (pin !== ADMIN_PIN) {
+        showToast("PIN admin salah! Coba lagi.");
+        return;
+      }
+      isAdminLoggedIn = true;
+      closeModal("adminPinModal");
+      updateAdminUI();
+      renderOrders();
+      showToast("Selamat datang di Panel Admin Crumb & Joy!");
+      document.getElementById("antrean").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function setStatusFilter(filterVal, btnEl) {
+      statusFilter = filterVal;
+      document.querySelectorAll("[data-status-filter]").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderOrders();
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+      if (!isAdminLoggedIn) return;
+      const target = orders.find((o) => o.id === orderId);
+      if (!target) return;
+      target.status = newStatus;
+      saveOrders();
+      renderOrders();
+      showToast(`Status #${orderId} diubah menjadi "${newStatus}".`);
+    }
+
+    function deleteOrder(orderId) {
+      if (!isAdminLoggedIn) return;
+      orders = orders.filter((o) => o.id !== orderId);
+      saveOrders();
+      renderOrders();
+      showToast(`Pesanan #${orderId} dihapus.`);
+    }
+
+    function updateAdminUI() {
+      const toggleBtn = document.getElementById("adminToggleBtn");
+      const dashBox = document.getElementById("adminDashboardBox");
+      const heading = document.getElementById("queueHeading");
+      const subtext = document.getElementById("queueSubtext");
+      const toolbar = document.getElementById("adminToolbar");
+
+      if (isAdminLoggedIn) {
+        toggleBtn.textContent = "🔓 Keluar Admin";
+        toggleBtn.className = "btn btn-mint btn-sm";
+        dashBox.style.display = "block";
+        heading.textContent = "🛠️ Panel Admin — Penerima & Pengelola Pesanan";
+        subtext.textContent = "Ubah status pesanan pelanggan, pantau rekap omzet, atau arsipkan pesanan selesai.";
+        toolbar.innerHTML = `<button type="button" class="btn btn-danger btn-sm" onclick="clearOrders()">Hapus Semua Riwayat</button>`;
+      } else {
+        toggleBtn.textContent = "🔒 Mode Admin";
+        toggleBtn.className = "btn btn-outline btn-sm";
+        dashBox.style.display = "none";
+        heading.textContent = "📋 Status Pesanan Masuk";
+        subtext.textContent = "Pesanan yang kamu buat otomatis tampil di sini. Aktifkan Mode Admin untuk ubah status & rekap pesanan.";
+        toolbar.innerHTML = "";
+      }
+
+      const totalOrders = orders.length;
+      const activeOrders = orders.filter((o) => o.status !== "Selesai").length;
+      const totalRevenue = orders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+      document.getElementById("statTotalOrders").textContent = totalOrders;
+      document.getElementById("statActiveOrders").textContent = activeOrders;
+      document.getElementById("statTotalRevenue").textContent = formatRupiah(totalRevenue);
+    }
+
+    function getStatusBadgeClass(status) {
+      if (status === "Diproses") return "status-pill diproses";
+      if (status === "Siap") return "status-pill siap";
+      if (status === "Selesai") return "status-pill selesai";
+      return "status-pill";
+    }
+
+    function renderOrders() {
+      updateAdminUI();
+      const list = document.getElementById("queueList");
+      document.getElementById("navQueueCount").textContent = orders.length;
+
+      const visibleOrders = isAdminLoggedIn && statusFilter !== "all"
+        ? orders.filter((o) => o.status === statusFilter)
+        : orders;
+
+      if (visibleOrders.length === 0) {
+        list.innerHTML = `<p style="grid-column:1/-1; color:var(--muted);">Belum ada pesanan pada kategori ini.</p>`;
+        return;
+      }
+
+      list.innerHTML = visibleOrders.map((ord) => `
+        <article class="order-ticket">
+          <div class="ticket-top">
+            <span class="order-id">#${ord.id} • ${ord.customer}</span>
+            <span class="${getStatusBadgeClass(ord.status)}">${ord.status}</span>
+          </div>
+          <div class="ticket-items">
+            ${ord.items.map((it) => `<div>• <strong>${it.qty}x ${it.name}</strong> (${formatRupiah(it.price * it.qty)})${it.request ? `<br><span style="color:var(--berry); font-size:0.82rem;">↳ Request: ${it.request}</span>` : ""}</div>`).join("")}
+            ${ord.globalNote ? `<div style="margin-top:6px; padding-top:6px; border-top:1px dashed #e5d8f6; color:var(--caramel-dark); font-size:0.82rem;">Catatan dapur: ${ord.globalNote}</div>` : ""}
+          </div>
+          <div class="ticket-meta"><strong>${ord.orderType}</strong> (${ord.address}) • HP: ${ord.phone} • Bayar: ${ord.payment} • <strong>Total: ${formatRupiah(ord.total)}</strong> (${ord.time})</div>
+          ${isAdminLoggedIn ? `
+            <div class="admin-controls">
+              <label style="font-size:0.8rem; font-weight:700; color:var(--berry);">
+                Status:
+                <select class="status-select" onchange="updateOrderStatus('${ord.id}', this.value)">
+                  ${STATUS_OPTIONS.map((st) => `<option value="${st}" ${ord.status === st ? "selected" : ""}>${st}</option>`).join("")}
+                </select>
+              </label>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteOrder('${ord.id}')">Hapus</button>
+            </div>
+          ` : ""}
+        </article>
+      `).join("");
+    }
+
+    function clearOrders() {
+      if (!isAdminLoggedIn) return;
+      orders = [];
+      saveOrders();
+      renderOrders();
+      showToast("Riwayat pesanan dihapus.");
+    }
+
+    document.querySelectorAll(".cat-btn[data-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn[data-cat]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        renderMenu();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderMenu();
+    });
+
+    renderMenu();
+    updateCartUI();
+    renderOrders();
+  </script>
+</body>
+</html>
