@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crumb &amp; Joy Pastry - Pesan Pastry Manis &amp; Fun</title>
+  <title>Crumb &amp; Joy Pastry — Pesan Pastry Manis &amp; Fun</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
@@ -218,20 +218,20 @@
   <main class="container">
     <section class="hero">
       <div>
-        <span class="hero-tag">✨ FRESH OUT OF THE OVEN • PEMBELI &amp; ADMIN</span>
+        <span class="hero-tag">✨ FRESH OUT OF THE OVEN • DATABASE SUPABASE</span>
         <h1>Pastry Manis, Renyah &amp; <span>Penuh Warna</span> Langsung Masuk Sistem.</h1>
-        <p>Pilih 6 varian pastry favoritmu, tambahkan request, isi data, dan pesanan langsung tercatat di antrean untuk diproses admin.</p>
+        <p>Pilih 6 varian pastry favoritmu, tambahkan request, isi data, dan pesanan langsung tersimpan ke database untuk diproses admin.</p>
         <div class="hero-stats">
           <div class="stat-pill"><strong>6 Menu Pilihan</strong><span>Dipanggang tiap batch</span></div>
           <div class="stat-pill"><strong>Custom Request</strong><span>Bisa tulis catatan rasa</span></div>
-          <div class="stat-pill"><strong>Admin Panel</strong><span>Kelola status pesanan</span></div>
+          <div class="stat-pill"><strong>Cloud Orders</strong><span>Masuk lintas perangkat</span></div>
         </div>
       </div>
       <div class="promo-card">
         <h2>🍬 Paket &amp; Catatan Seru Hari Ini</h2>
         <ul class="promo-list">
-          <li><span><strong>Box Isi 3 Pastry</strong> (Bebas mix + request kartu ucapan) </span><span>Hemat</span></li>
-          <li><span><strong>Request Khusus</strong> (Kurangi gula / ekstra glaze / pisah saus) </span><span>Gratis</span></li>
+          <li><span><strong>Box Isi 3 Pastry</strong> — Bebas mix + request kartu ucapan</span><span>Hemat</span></li>
+          <li><span><strong>Request Khusus</strong> — Kurangi gula / ekstra glaze / pisah saus</span><span>Gratis</span></li>
         </ul>
       </div>
     </section>
@@ -253,7 +253,7 @@
         <div>
           <h2 id="queueHeading">📋 Status Pesanan Masuk</h2>
           <p style="color: var(--muted); font-size: 0.9rem;" id="queueSubtext">
-            Pesanan yang kamu buat otomatis tampil di sini. Aktifkan Mode Admin untuk ubah status &amp; rekap pesanan.
+            Pesanan yang masuk ke database otomatis tampil di sini. Aktifkan Mode Admin untuk ubah status &amp; rekap pesanan.
           </p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;" id="adminToolbar"></div>
@@ -326,7 +326,7 @@
       </div>
       <form onsubmit="verifyAdminPin(event)">
         <div class="form-group">
-          <label for="adminPinInput">Masukkan PIN Admin (Default: 1234)</label>
+          <label for="adminPinInput">Masukkan PIN Admin</label>
           <input type="password" id="adminPinInput" required placeholder="••••" autocomplete="off" />
         </div>
         <button type="submit" class="btn btn-berry" style="width:100%;">Masuk Admin</button>
@@ -334,12 +334,19 @@
     </div>
   </div>
 
-  <script>
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    // GANTI DUA NILAI DI BAWAH INI DENGAN PROJECT URL & ANON/PUBLISHABLE KEY SUPABASE KAMU
+    const SUPABASE_URL = "https://elfauvgzhtqgeedzzvla.supabase.co";
+    const SUPABASE_ANON_KEY = "TEMPEL_ANON_OR_PUBLISHABLE_KEY_KAMU_DI_SINI";
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
     const ADMIN_PIN = "1234";
     const STATUS_OPTIONS = ["Baru Masuk", "Diproses", "Siap", "Selesai"];
 
     const MENU_DATA = [
-      const MENU_DATA = [
       { id: "p1", name: "Strawberry Cloud Croissant", category: "croissant", price: 24000, image: "images/p1.jpg", tag: "Best Seller", desc: "Croissant mentega renyah isi krim stroberi lembut.", presets: ["Ekstra stroberi", "Less sugar"] },
       { id: "p2", name: "Salted Caramel Roll", category: "croissant", price: 22000, image: "images/p2.jpg", tag: "Sweet & Savory", desc: "Pastry gulung empuk siraman karamel garam laut.", presets: ["Ekstra saus", "Warm serving"] },
       { id: "p3", name: "Matcha Pistachio Danish", category: "glazed", price: 26000, image: "images/p3.jpg", tag: "Matcha Lover", desc: "Danish renyah glaze matcha & pistachio panggang.", presets: ["Ekstra matcha", "Less sweet"] },
@@ -348,15 +355,15 @@
       { id: "p6", name: "Choco Confetti Choux", category: "croissant", price: 22000, image: "images/p6.jpg", tag: "Fun Topping", desc: "Choux lembut berisi cokelat susu sprinkle warna-warni.", presets: ["Ekstra cokelat", "Banyak sprinkle"] }
     ];
 
-    const STORAGE_ORDERS_KEY = "crumb_joy_orders_v1";
     let activeCategory = "all";
     let searchQuery = "";
     let cart = [];
-    let orders = loadOrders();
+    let orders = [];
     let isAdminLoggedIn = false;
     let statusFilter = "all";
 
-    function formatRupiah(num) { return "Rp " + Number(num).toLocaleString("id-ID"); }
+    function formatRupiah(num) { return "Rp " + Number(num || 0).toLocaleString("id-ID"); }
+
     function showToast(msg) {
       const box = document.getElementById("toastBox");
       box.textContent = msg;
@@ -364,12 +371,36 @@
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => box.classList.remove("show"), 2600);
     }
-    function loadOrders() {
-      try { const raw = localStorage.getItem(STORAGE_ORDERS_KEY); if (raw) return JSON.parse(raw); } catch (e) {}
-      return [];
+
+    function mapRowToOrder(row) {
+      return {
+        id: row.id,
+        time: row.time_label,
+        status: row.status,
+        customer: row.customer_name,
+        phone: row.customer_phone,
+        orderType: row.order_type,
+        address: row.address,
+        payment: row.payment_method,
+        globalNote: row.global_note || "",
+        items: Array.isArray(row.items) ? row.items : [],
+        total: Number(row.total || 0)
+      };
     }
-    function saveOrders() {
-      try { localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(orders)); } catch (e) {}
+
+    async function fetchOrdersFromDb() {
+      const { data, error } = await supabase
+        .from("orders")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        console.error("Gagal memuat pesanan:", error);
+        showToast("Gagal memuat pesanan dari database.");
+        return;
+      }
+      orders = (data || []).map(mapRowToOrder);
+      renderOrders();
     }
 
     function renderMenu() {
@@ -421,6 +452,7 @@
     }
 
     function updateItemRequest(index, val) { if (cart[index]) cart[index].request = val; }
+
     function applyPreset(index, presetText) {
       if (!cart[index]) return;
       const current = cart[index].request.trim();
@@ -472,9 +504,10 @@
       else { addrGroup.style.display = "block"; addrInput.required = true; }
     }
 
-    function submitOrder(e) {
+    async function submitOrder(e) {
       e.preventDefault();
       if (cart.length === 0) { showToast("Keranjang masih kosong!"); return; }
+
       const customer = document.getElementById("customerName").value.trim();
       const phone = document.getElementById("customerPhone").value.trim();
       const orderType = document.getElementById("orderType").value;
@@ -485,28 +518,33 @@
       const timeLabel = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) + " WIB";
       const randomCode = "CJ-" + Math.floor(1020 + Math.random() * 8970);
 
-      const newOrder = {
+      const payload = {
         id: randomCode,
-        time: timeLabel,
+        time_label: timeLabel,
         status: "Baru Masuk",
-        customer,
-        phone,
-        orderType,
+        customer_name: customer,
+        customer_phone: phone,
+        order_type: orderType,
         address: orderType === "Delivery" ? address : "Pickup di Outlet",
-        payment,
-        globalNote,
+        payment_method: payment,
+        global_note: globalNote,
         items: cart.map((c) => ({ name: c.name, qty: c.qty, price: c.price, request: c.request.trim() })),
         total: getCartTotal()
       };
 
-      orders.unshift(newOrder);
-      saveOrders();
-      renderOrders();
+      const { error } = await supabase.from("orders").insert(payload);
+      if (error) {
+        console.error("Gagal kirim pesanan:", error);
+        showToast("Gagal mengirim pesanan ke database.");
+        return;
+      }
+
       cart = [];
       updateCartUI();
       document.getElementById("checkoutForm").reset();
       closeModal("cartModal");
-      showToast(`Pesanan ${randomCode} masuk ke sistem!`);
+      await fetchOrdersFromDb();
+      showToast(`Pesanan ${randomCode} tersimpan di database!`);
       document.getElementById("antrean").scrollIntoView({ behavior: "smooth" });
     }
 
@@ -546,22 +584,52 @@
       renderOrders();
     }
 
-    function updateOrderStatus(orderId, newStatus) {
+    async function updateOrderStatus(orderId, newStatus) {
       if (!isAdminLoggedIn) return;
-      const target = orders.find((o) => o.id === orderId);
-      if (!target) return;
-      target.status = newStatus;
-      saveOrders();
-      renderOrders();
+      const { error } = await supabase
+        .from("orders")
+        .update({ status: newStatus })
+        .eq("id", orderId);
+
+      if (error) {
+        console.error("Gagal update status:", error);
+        showToast("Gagal mengubah status pesanan.");
+        return;
+      }
+      await fetchOrdersFromDb();
       showToast(`Status #${orderId} diubah menjadi "${newStatus}".`);
     }
 
-    function deleteOrder(orderId) {
+    async function deleteOrder(orderId) {
       if (!isAdminLoggedIn) return;
-      orders = orders.filter((o) => o.id !== orderId);
-      saveOrders();
-      renderOrders();
+      const { error } = await supabase
+        .from("orders")
+        .delete()
+        .eq("id", orderId);
+
+      if (error) {
+        console.error("Gagal hapus pesanan:", error);
+        showToast("Gagal menghapus pesanan.");
+        return;
+      }
+      await fetchOrdersFromDb();
       showToast(`Pesanan #${orderId} dihapus.`);
+    }
+
+    async function clearOrders() {
+      if (!isAdminLoggedIn) return;
+      const { error } = await supabase
+        .from("orders")
+        .delete()
+        .neq("id", "");
+
+      if (error) {
+        console.error("Gagal reset riwayat:", error);
+        showToast("Gagal menghapus semua riwayat.");
+        return;
+      }
+      await fetchOrdersFromDb();
+      showToast("Semua riwayat pesanan dihapus.");
     }
 
     function updateAdminUI() {
@@ -576,14 +644,14 @@
         toggleBtn.className = "btn btn-mint btn-sm";
         dashBox.style.display = "block";
         heading.textContent = "🛠️ Panel Admin — Penerima & Pengelola Pesanan";
-        subtext.textContent = "Ubah status pesanan pelanggan, pantau rekap omzet, atau arsipkan pesanan selesai.";
+        subtext.textContent = "Ubah status pesanan pelanggan, pantau rekap omzet, atau hapus pesanan selesai.";
         toolbar.innerHTML = `<button type="button" class="btn btn-danger btn-sm" onclick="clearOrders()">Hapus Semua Riwayat</button>`;
       } else {
         toggleBtn.textContent = "🔒 Mode Admin";
         toggleBtn.className = "btn btn-outline btn-sm";
         dashBox.style.display = "none";
         heading.textContent = "📋 Status Pesanan Masuk";
-        subtext.textContent = "Pesanan yang kamu buat otomatis tampil di sini. Aktifkan Mode Admin untuk ubah status & rekap pesanan.";
+        subtext.textContent = "Pesanan yang masuk ke database otomatis tampil di sini. Aktifkan Mode Admin untuk ubah status & rekap pesanan.";
         toolbar.innerHTML = "";
       }
 
@@ -642,13 +710,24 @@
       `).join("");
     }
 
-    function clearOrders() {
-      if (!isAdminLoggedIn) return;
-      orders = [];
-      saveOrders();
-      renderOrders();
-      showToast("Riwayat pesanan dihapus.");
-    }
+    // Ekspos fungsi ke global agar bisa dipanggil dari atribut onclick/onchange HTML
+    Object.assign(window, {
+      addToCart,
+      updateQty,
+      updateItemRequest,
+      applyPreset,
+      openCartModal,
+      closeModal,
+      handleBackdropClick,
+      toggleAddressField,
+      submitOrder,
+      toggleAdminMode,
+      verifyAdminPin,
+      setStatusFilter,
+      updateOrderStatus,
+      deleteOrder,
+      clearOrders
+    });
 
     document.querySelectorAll(".cat-btn[data-cat]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -666,7 +745,7 @@
 
     renderMenu();
     updateCartUI();
-    renderOrders();
+    fetchOrdersFromDb();
   </script>
 </body>
 </html>
